@@ -1,0 +1,83 @@
+# ══════════════════════════════════════════════════════════════════════════
+# Open Live Lab — pubblica su francescocorvi.com/livelab a ogni push su main
+#
+# build.sh prepara dist/livelab/, poi rsync via SSH la copia in
+# ~/francescocorvi.com/livelab/ e SOLO lì: la destinazione è scritta qui sotto e non
+# viene dai Secrets, così il resto del sito non può essere toccato.
+#
+# Niente --delete per ora: i file tolti dal repo restano sul server finché
+# non abbiamo verificato che il percorso è giusto. Quando lo si attiva, le
+# esclusioni qui sotto proteggono già la password e i dati della lavagna.
+#
+# Secrets del repo (Settings → Secrets and variables → Actions):
+#   SSH_HOST         68.65.123.146
+#   SSH_PORT         21098 su Namecheap
+#   SSH_USER         nesshqzl
+#   SSH_KEY          la chiave PRIVATA dedicata a questo deploy
+#   SSH_KNOWN_HOSTS  output di: ssh-keyscan -p 21098 <host>
+# ══════════════════════════════════════════════════════════════════════════
+name: Deploy livelab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Due push ravvicinati: il secondo aspetta, non si sovrappone al primo.
+concurrency:
+  group: deploy-livelab
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Relativo alla home dell'utente cPanel. francescocorvi.com è un addon
+      # domain dell'account di nesso.xyz: la sua radice è ~/francescocorvi.com,
+      # NON public_html (che è nesso.xyz). NON spostarlo in un Secret.
+      REMOTE_DIR: francescocorvi.com/livelab/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Controlla dist/livelab
+        run: |
+          test -f dist/livelab/index.html
+          test -f dist/livelab/.htaccess
+          test ! -e dist/livelab/api/secret.php
+
+      - name: Chiave SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: rsync in francescocorvi.com/livelab/
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          rsync -rlt --itemize-changes \
+            --chmod=D755,F644 \
+            --exclude='api/secret.php' \
+            --exclude='api/.htaccess' \
+            --exclude='data/board.json.php' \
+            --exclude='data/.board.*.tmp' \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            dist/livelab/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
+
+      - name: Verifica online
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://francescocorvi.com/livelab/)
+          echo "HTTP $code"
+          test "$code" = 200
