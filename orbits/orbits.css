@@ -1,0 +1,37 @@
+/* Open Live Lab · Orbite: pagine della modalità museo (landing e manuale).
+   Usa le variabili di ../css/theme.css. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); color: var(--ink-2);
+  font: 16px/1.6 var(--font-ui);
+}
+header {
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  padding: .9rem 1.5rem; background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+header .brand {
+  font: 700 .95rem var(--font-display); letter-spacing: .12em;
+  color: var(--ink); text-decoration: none;
+}
+header nav { display: flex; gap: .5rem; margin-left: auto; }
+header nav a, .button {
+  font: 500 .8rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-2); text-decoration: none;
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  padding: .4rem .8rem;
+}
+header nav a:hover, .button:hover { border-color: var(--line-hover); color: var(--ink); }
+header nav a[aria-current="page"] { background: var(--accent); color: var(--void); border-color: var(--accent); }
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1 { font: 700 2rem/1.2 var(--font-display); color: var(--ink); margin: 0 0 .5rem; }
+h2 { font: 600 1.25rem var(--font-display); color: var(--ink); margin: 2rem 0 .5rem; }
+.lead { font-size: 1.1rem; max-width: 42rem; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+}
+figcaption { font-size: .85rem; color: var(--label); margin-top: .5rem; }
+.manuale { max-width: 42rem; }
