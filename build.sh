@@ -27,7 +27,7 @@ mkdir -p "$APP"
 
 # Roba dell'app: tutto ciò che il browser deve poter scaricare.
 cp index.html LICENSE "$APP"/
-cp -R css js vendor samples "$APP"/
+cp -R css js vendor samples orbits "$APP"/
 
 # La lavagna (serve PHP). api/secret.php NON va nello zip: contiene l'hash
 # della password docente e sul server si crea una volta, a mano.
