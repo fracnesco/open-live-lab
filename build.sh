@@ -46,6 +46,13 @@ cp deploy/.htaccess "$APP"/.htaccess
 
 find "$OUT" -name '.DS_Store' -delete
 
+# Su GitHub Actions (CI=true) serve solo dist/: il workflow di deploy la
+# copia sul server da sé, lo zip e la finestra del Finder non servono.
+if [ -n "${CI:-}" ]; then
+  echo "✓ dist/     $(du -sh "$OUT" | cut -f1)"
+  exit 0
+fi
+
 # Un solo zip da caricare ed estrarre dal pannello dell'hosting: i .wav
 # caricati uno per uno via FTP sono lenti e il trasferimento può
 # interrompersi a metà, lasciando campioni mancanti che falliscono in silenzio.
