@@ -12,24 +12,59 @@
 <link rel="stylesheet" href="../css/theme.css">
 <link rel="stylesheet" href="orbits.css">
 </head>
-<body>
+<body class="vista">
 <header>
   <a class="brand" href="./">OPEN LIVE LAB · ORBITE</a>
   <nav>
     <a href="./" aria-current="page">Orbite</a>
     <a href="manuale/">Manuale</a>
   </nav>
+  <div class="transport">
+    <button id="play" class="button play" type="button">▶ Avvia</button>
+    <button id="stop" class="button" type="button">■ Stop</button>
+  </div>
 </header>
-<main>
-  <h1>Orbite</h1>
-  <p class="lead">Un paesaggio sonoro fatto di loop di lunghezze diverse che
-  girano insieme come pianeti, ciascuno sulla sua orbita.</p>
-  <figure>
-    <img src="img/anteprima.png" width="1600" height="1000"
-         alt="La vista Orbite: a sinistra quattro loop con il loro codice e la loro durata, al centro le orbite concentriche con le note e i suoni che girano, a destra cosa sta suonando e il riverbero.">
-    <figcaption>Anteprima della vista Orbite, in preparazione.</figcaption>
-  </figure>
-  <p><a class="button" href="manuale/">Apri il manuale</a></p>
-</main>
+
+<div id="orbite">
+  <aside id="loops" aria-label="I loop">
+    <p class="section-label"><span id="loop-count">Orbite</span></p>
+    <div id="cards"></div>
+    <button id="add" class="add" type="button">+ aggiungi un'orbita</button>
+    <button id="reset" class="link" type="button">ricomincia dall'esempio</button>
+  </aside>
+
+  <section id="stage" aria-label="Le orbite">
+    <canvas id="sky" role="img"
+      aria-label="Le orbite: un cerchio per ogni loop, con i suoi suoni e un pianeta che lo percorre."></canvas>
+    <p id="status" class="status"></p>
+    <p class="legend">
+      <span class="k-note">nota</span>
+      <span class="k-sample">suono registrato</span>
+    </p>
+  </section>
+
+  <aside id="side">
+    <div class="box">
+      <p class="section-label">Ora suonano</p>
+      <ul id="playing"></ul>
+      <p class="hint">Ogni orbita è un loop. Il pianeta fa un giro nel tempo
+      scritto accanto al nome e fa suonare ciò che incontra.</p>
+    </div>
+    <div class="box">
+      <p class="section-label">Spazio</p>
+      <label class="row" for="room">riverbero <output id="room-value" for="room"></output></label>
+      <input id="room" type="range" min="0" max="1" step="0.05">
+      <p class="hint">Più riverbero: i suoni restano nell'aria più a lungo e
+      si fondono fra loro.</p>
+    </div>
+    <p class="source"><a href="manuale/">Come si usa</a> ·
+      <a href="https://github.com/fracnesco/open-live-lab">sorgente</a></p>
+  </aside>
+</div>
+
+<script src="../vendor/strudel-web.js"></script>
+<script src="../js/instruments.js"></script>
+<script src="audio.js"></script>
+<script src="orbits.js"></script>
 </body>
 </html>

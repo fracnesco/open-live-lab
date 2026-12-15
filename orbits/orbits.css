@@ -16,6 +16,8 @@ header .brand {
   color: var(--ink); text-decoration: none;
 }
 header nav { display: flex; gap: .5rem; margin-left: auto; }
+.vista header nav { margin-left: 0; }
+.vista header .transport { margin-left: auto; }
 header nav a, .button {
   font: 500 .8rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-2); text-decoration: none;
@@ -35,3 +37,133 @@ figure img {
 }
 figcaption { font-size: .85rem; color: var(--label); margin-top: .5rem; }
 .manuale { max-width: 42rem; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   La vista Orbite (index.html, <body class="vista">): tre colonne —
+   i loop, le orbite, cosa suona. Su schermi stretti si impilano, con le
+   orbite per prime.
+   ════════════════════════════════════════════════════════════════════════ */
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; }
+.button.small { font-size: .7rem; padding: .25rem .6rem; }
+.transport { display: flex; gap: .5rem; }
+.button.play { border-color: var(--sound); color: var(--sound); }
+.running .button.play { background: var(--sound); color: var(--void); }
+.section-label {
+  font: 500 .68rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--label); margin: 0;
+}
+.hint { font-size: .8rem; color: var(--label); margin: .75rem 0 0; }
+.link {
+  border: 0; padding: .5rem 0; font-size: .8rem; color: var(--label);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link:hover { color: var(--ink-2); }
+
+.vista { display: flex; flex-direction: column; height: 100vh; }
+#orbite {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) 280px;
+}
+#loops, #side { overflow-y: auto; padding: 1.1rem; }
+#loops { border-right: 1px solid var(--line); background: var(--panel); }
+#loops > .section-label { margin-bottom: .9rem; }
+
+/* le orbite */
+#stage { position: relative; min-width: 0; min-height: 0; background: var(--void); }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+.status {
+  position: absolute; left: 0; right: 0; top: .8rem; margin: 0;
+  text-align: center; font-size: .85rem; color: var(--accent); pointer-events: none;
+}
+.legend {
+  position: absolute; left: 1.1rem; bottom: .8rem; margin: 0;
+  display: flex; gap: 1.1rem; font-size: .78rem; color: var(--label); pointer-events: none;
+}
+.legend span::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: .45rem;
+  border: 1.5px solid var(--ink-3); border-radius: 50%;
+}
+.legend .k-sample::before { border-radius: 0; transform: rotate(45deg); }
+
+/* una scheda per loop; --c è il colore della sua orbita */
+.card {
+  --c: var(--sound);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); padding: .75rem; margin-bottom: .75rem;
+}
+.card.selected { border-color: var(--c); }
+.card.muted .code, .card.muted .dur { opacity: .5; }
+.card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .55rem; }
+.dot {
+  flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c);
+}
+.dot.diamond { border-radius: 0; transform: rotate(45deg); }
+.name {
+  flex: 1; min-width: 0; border: 0; border-bottom: 1px solid transparent;
+  background: none; padding: 0; font: 600 .95rem var(--font-ui); color: var(--ink);
+}
+.name:hover, .name:focus { border-bottom-color: var(--line-hover); outline: none; }
+.kind {
+  font: .62rem var(--font-mono); color: var(--label); white-space: nowrap;
+  border: 1px solid var(--line-2); border-radius: var(--radius); padding: 0 .35rem;
+}
+.secs { font: 500 .85rem var(--font-mono); color: var(--c); white-space: nowrap; }
+.icon {
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  padding: .1rem .4rem; font: .68rem var(--font-mono); color: var(--ink-3);
+}
+.icon:hover { border-color: var(--line-hover); color: var(--ink); }
+.icon[aria-pressed="true"] { color: var(--warn); border-color: var(--warn); }
+.code {
+  display: block; width: 100%; resize: vertical; min-height: 3.6rem;
+  background: var(--void); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: .55rem .65rem; font: .8rem/1.55 var(--font-mono); color: var(--ink-2);
+  white-space: pre; overflow-x: auto;
+}
+.code:focus { outline: none; border-color: var(--c); color: var(--ink); }
+.apply-bar { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; }
+.apply-bar .hint { margin: 0; font-size: .72rem; }
+.apply-bar .button { border-color: var(--accent); color: var(--accent); }
+.error { margin: .5rem 0 0; font-size: .8rem; color: var(--bad); }
+.dur { display: flex; align-items: center; gap: .75rem; margin-top: .65rem; }
+.dur input, #room { flex: 1; width: 100%; accent-color: var(--c, var(--accent)); }
+.add {
+  width: 100%; padding: .8rem; border: 1px dashed var(--line-2); border-radius: var(--radius);
+  font-size: .85rem; color: var(--ink-3);
+}
+.add:hover { border-color: var(--line-hover); color: var(--ink); }
+[hidden] { display: none !important; }
+
+/* la colonna di destra */
+#side { border-left: 1px solid var(--line); }
+.box {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); padding: .9rem; margin-bottom: 1rem;
+}
+#playing { list-style: none; margin: .7rem 0 0; padding: 0; min-height: 4.2rem; }
+#playing li { display: flex; align-items: center; gap: .55rem; padding: .15rem 0; font-size: .85rem; }
+#playing .what { font-family: var(--font-mono); color: var(--ink); }
+#playing .who { margin-left: auto; color: var(--label); font-size: .78rem; }
+#playing .none { color: var(--label); }
+.row { display: flex; justify-content: space-between; margin: .7rem 0 .3rem; font-size: .9rem; }
+.row output { font-family: var(--font-mono); color: var(--ink); }
+.source { font-size: .8rem; color: var(--label); }
+.source a { color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .vista { height: auto; }
+  #orbite { display: flex; flex-direction: column; }
+  #stage { order: -1; height: min(100vw, 70vh); }
+  #loops, #side { border: 0; overflow: visible; }
+}
+
+/* il manuale */
+.manuale ul { padding-left: 1.2rem; }
+.manuale li { margin-bottom: .5rem; }
+.manuale strong { color: var(--ink); }
+.manuale a { color: var(--sound); }
+.manuale code {
+  font: .85em var(--font-mono); color: var(--ink);
+  background: var(--card); border-radius: var(--radius); padding: .1em .35em;
+}
