@@ -105,7 +105,7 @@ body[data-view="cielo"] .top { background:linear-gradient(var(--void), transpare
 .phead { display:flex; align-items:center; justify-content:space-between; }
 .phead .label { margin:0; }
 #list { margin-top:8px; }
-.adds { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.adds { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 .mini.big { padding:9px 6px; border-radius:12px; border-style:dashed; background:var(--glass); color:var(--ink); font-size:12.5px; }
 body.proj .side, body.proj .top .nav, body.proj .top .brand span, body.proj .lookwrap, body.proj #kep, body.proj .now { opacity:0; pointer-events:none; }
 

@@ -717,7 +717,6 @@
   $('now-stop').onclick = stopPreview;
   $('save').onclick = saveSky;
   $('add-lib').onclick = () => { location.hash = '#libreria/pianeti'; };
-  $('add-dice').onclick = openDice;
   $('add-empty').onclick = () => addToSky({ name: 'nuovo', seconds: 11, code: 'note("c4 ~ g4 ~ ~")\n  .s("epiano").gain(.6)' }).then(ok => { if (ok) { openRow = selected = loops.length - 1; renderList(); } });
   $('look-btn').onclick = e => { e.stopPropagation(); $('look-menu').hidden = !$('look-menu').hidden; };
   document.addEventListener('click', e => { if (!$('look-menu').contains(e.target) && e.target !== $('look-btn')) $('look-menu').hidden = true; });
