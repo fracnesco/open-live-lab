@@ -109,27 +109,37 @@ apre con `./start.sh` su `http://localhost:8765/orbits/`.
 
 **Come funziona**
 
-- Un loop è un pezzetto di codice Strudel più una durata in secondi. Il
-  codice descrive i suoni di un giro; la durata la decide il cursore della
-  scheda, non uno `.slow()` nel codice.
+- Due viste nella stessa pagina, il cielo (`#cielo`) e la libreria
+  (`#libreria`): cambiando vista la musica non si ferma.
+- Un pianeta è un loop: un pezzetto di codice Strudel più una durata in
+  secondi. Il codice descrive i suoni di un giro; la durata la decide il
+  cursore, non uno `.slow()` nel codice.
 - Il tempo gira a un ciclo al secondo: un loop lungo 17 secondi è il suo
   pattern rallentato 17 volte.
-- Il riverbero è uno solo per tutti i loop, con un cursore unico.
-- Un loop cambiato si applica solo su un gesto («aggiorna» o Ctrl+Invio). Se
-  il codice ha un errore, il loop continua a suonare com'era.
-- Al centro si legge fra quanto i loop accesi ripartono tutti insieme (il
+- L'atmosfera è unica per tutti i pianeti, con tre manopole: Spazio
+  (riverbero), Luce (un filtro che scurisce) e Cometa (eco).
+- Un pianeta cambiato si applica solo su un gesto («aggiorna» o Ctrl+Invio).
+  Se il codice ha un errore, continua a suonare com'era.
+- A destra si legge fra quanto i pianeti accesi ripartono tutti insieme (il
   minimo comune multiplo delle durate).
-- I loop si salvano nel browser di quel computer; «ricomincia dall'esempio»
-  riporta i quattro di partenza. Fino a otto orbite.
+- La libreria fa sentire un pianeta o un sistema in anteprima, senza toccare
+  il cielo, e ha i dadi per un sistema a caso. Caricare un sistema salva
+  prima il cielo di adesso come «Il cielo di prima».
+- Tre aspetti del cielo (Planetario, Astrario, Taccuino) e la modalità
+  Keplero, in cui il raggio di un'orbita dipende dalla durata.
+- Tutto si salva nel browser di quel computer. Fino a otto pianeti.
 
 **I file**
 
 | File | Cosa fa |
 |---|---|
-| `orbits/index.html` | la pagina della vista |
-| `orbits/audio.js` | l'unico punto che tocca Strudel: avvio, stop, tempo, valutazione in silenzio, riverbero |
-| `orbits/orbits.js` | i loop, le schede e il disegno delle orbite |
-| `orbits/orbits.css` | lo stile della vista e del manuale |
+| `orbits/index.html` | la pagina dello strumento |
+| `orbits/audio.js` | l'unico punto che tocca Strudel: avvio, stop, tempo, valutazione in silenzio, atmosfera |
+| `orbits/orbits.js` | il cielo, la libreria, i dadi, le anteprime |
+| `orbits/catalogo.js` | i contenuti: pianeti e sistemi pronti (solo dati) |
+| `orbits/looks.js` | il disegno del cielo nei tre aspetti, e i cieli in miniatura |
+| `orbits/app.css` | lo stile dello strumento |
+| `orbits/orbits.css` | lo stile del manuale |
 | `orbits/manuale/index.html` | il manuale, una pagina pubblica dell'app |
 
 Orbite non carica `js/engines.js` (che porta con sé Hydra, la console e i
