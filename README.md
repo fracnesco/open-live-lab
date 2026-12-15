@@ -57,6 +57,13 @@ performance si salva e si riapre come file.
 **LAVAGNA** — il docente appende schede di codice che tutta la classe vede; gli
 studenti consegnano il proprio lavoro con un clic.
 
+**ORBITE** — un paesaggio sonoro fatto di pochi loop di durate diverse, che
+girano insieme come pianeti: ogni loop è un'orbita, i suoi suoni sono segni
+fermi sul cerchio e un pianeta li fa suonare quando li incontra. Sta a un
+indirizzo suo, [francescocorvi.com/livelab/orbits](https://francescocorvi.com/livelab/orbits),
+con il suo [manuale](https://francescocorvi.com/livelab/orbits/manuale/).
+È un primo esempio, in sviluppo: vedi [Orbite](#orbite) più sotto.
+
 E poi:
 
 - **♪ SPARTITO**: il pattern Strudel in notazione tradizionale, sul
@@ -94,6 +101,42 @@ ollama pull gemma3:12b
 
 Senza Ollama tutto il resto funziona normalmente.
 
+## Orbite
+
+Orbite è un modulo di Open Live Lab, non un'app separata: vive nella cartella
+`orbits/` e mostra solo la sua vista, senza il resto dell'app. In locale si
+apre con `./start.sh` su `http://localhost:8765/orbits/`.
+
+**Come funziona**
+
+- Un loop è un pezzetto di codice Strudel più una durata in secondi. Il
+  codice descrive i suoni di un giro; la durata la decide il cursore della
+  scheda, non uno `.slow()` nel codice.
+- Il tempo gira a un ciclo al secondo: un loop lungo 17 secondi è il suo
+  pattern rallentato 17 volte.
+- Il riverbero è uno solo per tutti i loop, con un cursore unico.
+- Un loop cambiato si applica solo su un gesto («aggiorna» o Ctrl+Invio). Se
+  il codice ha un errore, il loop continua a suonare com'era.
+- Al centro si legge fra quanto i loop accesi ripartono tutti insieme (il
+  minimo comune multiplo delle durate).
+- I loop si salvano nel browser di quel computer; «ricomincia dall'esempio»
+  riporta i quattro di partenza. Fino a otto orbite.
+
+**I file**
+
+| File | Cosa fa |
+|---|---|
+| `orbits/index.html` | la pagina della vista |
+| `orbits/audio.js` | l'unico punto che tocca Strudel: avvio, stop, tempo, valutazione in silenzio, riverbero |
+| `orbits/orbits.js` | i loop, le schede e il disegno delle orbite |
+| `orbits/orbits.css` | lo stile della vista e del manuale |
+| `orbits/manuale/index.html` | il manuale, una pagina pubblica dell'app |
+
+Orbite non carica `js/engines.js` (che porta con sé Hydra, la console e i
+pannelli dell'app completa): usa `vendor/strudel-web.js`, gli strumenti comuni
+di `js/instruments.js` e i campioni di `samples/`. Il motore comune non viene
+modificato.
+
 ## Scorciatoie
 
 | Dove | Tasti | Azione |
@@ -104,6 +147,8 @@ Senza Ollama tutto il resto funziona normalmente.
 | Timeline | Spazio | play / pausa |
 | Timeline | Cmd/Ctrl+Z | annulla |
 | Timeline | Canc | elimina la clip selezionata |
+| Orbite | Spazio | avvia / ferma |
+| Orbite | Cmd/Ctrl+Invio | aggiorna il loop che si sta scrivendo |
 | Ovunque | ESC | chiudi i pannelli / esci dall'aiuto |
 
 ## Licenza e crediti
