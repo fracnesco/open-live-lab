@@ -9,62 +9,107 @@
   Licenza: GNU AGPL-3.0-or-later (vedi LICENSE nel repository).
   Sorgente: https://github.com/fracnesco/open-live-lab
 -->
-<link rel="stylesheet" href="../css/theme.css">
-<link rel="stylesheet" href="orbits.css">
+<link rel="stylesheet" href="app.css">
 </head>
-<body class="vista">
-<header>
-  <a class="brand" href="./">OPEN LIVE LAB · ORBITE</a>
-  <nav>
-    <a href="./" aria-current="page">Orbite</a>
-    <a href="manuale/">Manuale</a>
+<body data-view="cielo" data-look="planetario">
+
+<header class="top">
+  <a class="brand" href="#cielo"><i></i><span>ORBITE</span></a>
+  <nav class="nav" aria-label="Menu">
+    <a href="#cielo" data-v="cielo">Il cielo</a>
+    <a href="#libreria" data-v="libreria">Libreria</a>
+    <a href="manuale/" target="_blank" rel="noopener" title="Si apre in un'altra scheda: la musica continua">Manuale ↗</a>
   </nav>
-  <div class="transport">
-    <button id="play" class="button play" type="button">▶ Avvia</button>
-    <button id="stop" class="button" type="button">■ Stop</button>
+  <div class="right">
+    <div class="now" id="now" hidden><span class="dot"></span><span id="now-label"></span><button id="now-stop" class="mini" title="Ferma l'anteprima">■</button></div>
+    <div class="lookwrap">
+      <button class="pill" id="look-btn" aria-haspopup="true">◐ Aspetto</button>
+      <div class="menu panel" id="look-menu" hidden>
+        <p class="label">Aspetto del cielo</p>
+        <a href="#" data-look="planetario"><span class="sw sw-p"></span><span><b>Planetario</b><small>cielo notturno, in prospettiva</small></span></a>
+        <a href="#" data-look="astrario"><span class="sw sw-a"></span><span><b>Astrario</b><small>carta e ottone, uno strumento antico</small></span></a>
+        <a href="#" data-look="taccuino"><span class="sw sw-t"></span><span><b>Taccuino</b><small>pagina chiara, macchie d'acquerello</small></span></a>
+        <p class="fine">Cambia solo il disegno: suoni e pianeti restano gli stessi. Per proiettare al buio, Planetario.</p>
+      </div>
+    </div>
+    <button class="pill" id="kep" title="La grandezza di ogni orbita dipende dalla sua durata, come per i pianeti veri">Keplero</button>
+    <button class="pill" id="proj" title="Solo il cielo, a tutto schermo (Esc per uscire)">Proiezione</button>
+    <button class="pill gold" id="play">▶ Ascolta</button>
   </div>
 </header>
 
-<div id="orbite">
-  <aside id="loops" aria-label="I loop">
-    <p class="section-label"><span id="loop-count">Orbite</span></p>
-    <div id="cards"></div>
-    <button id="add" class="add" type="button">+ aggiungi un'orbita</button>
-    <button id="reset" class="link" type="button">ricomincia dall'esempio</button>
-  </aside>
-
-  <section id="stage" aria-label="Le orbite">
-    <canvas id="sky" role="img"
-      aria-label="Le orbite: un cerchio per ogni loop, con i suoi suoni e un pianeta che lo percorre."></canvas>
+<main>
+  <!-- IL CIELO -->
+  <section class="view" id="v-cielo">
+    <canvas id="sky" role="img" aria-label="Il cielo: un'orbita per ogni pianeta, con le sue note e il pianeta che la percorre."></canvas>
     <p id="status" class="status"></p>
-    <p class="legend">
-      <span class="k-note">nota</span>
-      <span class="k-sample">suono registrato</span>
-    </p>
+    <aside class="side" id="left">
+      <div class="panel">
+        <div class="phead"><p class="label" id="count">Il tuo sistema</p><button class="mini" id="save" title="Salva questo cielo in Libreria">Salva</button></div>
+        <div id="list"></div>
+      </div>
+      <div class="adds">
+        <button class="mini big" id="add-lib">＋ dalla libreria</button>
+        <button class="mini big" id="add-dice">⚄ tira i dadi</button>
+        <button class="mini big" id="add-empty" title="Un pianeta nuovo, da scrivere">＋ vuoto</button>
+      </div>
+    </aside>
+    <aside class="side" id="right">
+      <div class="panel together">
+        <p class="label" id="align-label">Tutti allineati ogni</p>
+        <div class="big" id="align">—</div>
+        <p class="small">quando tutti i pianeti ripassano dalla partenza</p>
+      </div>
+      <div class="panel">
+        <p class="label">Ora suonano</p>
+        <div class="notes" id="notes"></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="panel">
+        <p class="label">Atmosfera</p>
+        <div class="knobs" id="knobs"></div>
+      </div>
+    </aside>
   </section>
 
-  <aside id="side">
-    <div class="box">
-      <p class="section-label">Ora suonano</p>
-      <ul id="playing"></ul>
-      <p class="hint">Ogni orbita è un loop. Il pianeta fa un giro nel tempo
-      scritto accanto al nome e fa suonare ciò che incontra.</p>
+  <!-- LIBRERIA: si scrive da orbits.js -->
+  <section class="view page" id="v-libreria"></section>
+</main>
+
+<!-- I DADI -->
+<div class="modal" id="dice" hidden>
+  <div class="panel dicebox" role="dialog" aria-label="I dadi">
+    <div>
+      <p class="label">I dadi</p>
+      <h3>Un sistema a caso, che suoni bene</h3>
+      <p class="small">Il caso sceglie i pianeti; le regole qui sotto decidono cosa non può succedere.</p>
+      <div class="opt"><p class="label">Da dove pescare</p><div class="seg" id="d-from"></div></div>
+      <div class="opt"><p class="label">Quanti pianeti</p><div class="seg" id="d-n"></div></div>
+      <label class="check"><input type="checkbox" checked id="d-scale"><span>Tutti nella stessa scala<small>le note vengono portate nella pentatonica di la: niente stonature</small></span></label>
+      <label class="check"><input type="checkbox" checked id="d-prime"><span>Durate che non si ritrovano presto<small>numeri primi: 7, 11, 13, 17, 19, 23, 29, 31 secondi</small></span></label>
+      <label class="check"><input type="checkbox" id="d-drone"><span>Un pianeta lento sotto a tutti<small>un bordone o un gong, che tiene insieme il resto</small></span></label>
+      <p class="also">Nel cielo, aprendo un pianeta, ci sono anche <b>⚄ un altro così</b> (un pianeta della stessa famiglia) e <b>⇄ mescola</b> (scambia le note vicine, come fanno i campanari inglesi con le campane).</p>
     </div>
-    <div class="box">
-      <p class="section-label">Spazio</p>
-      <label class="row" for="room">riverbero <output id="room-value" for="room"></output></label>
-      <input id="room" type="range" min="0" max="1" step="0.05">
-      <p class="hint">Più riverbero: i suoni restano nell'aria più a lungo e
-      si fondono fra loro.</p>
+    <div class="result">
+      <canvas id="dice-sky"></canvas>
+      <ul id="dice-list"></ul>
+      <div class="drow">
+        <button class="pill" id="d-again">⚄ Tira di nuovo</button>
+        <button class="pill" id="d-hear" data-label="▶ Ascolta">▶ Ascolta</button>
+        <button class="pill gold" id="d-load">⤓ Porta nel cielo</button>
+        <button class="pill" id="d-close" aria-label="Chiudi">✕</button>
+      </div>
     </div>
-    <p class="source"><a href="manuale/">Come si usa</a> ·
-      <a href="https://github.com/fracnesco/open-live-lab">sorgente</a></p>
-  </aside>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script src="../vendor/strudel-web.js"></script>
 <script src="../js/instruments.js"></script>
 <script src="audio.js"></script>
+<script src="catalogo.js"></script>
+<script src="looks.js"></script>
 <script src="orbits.js"></script>
 </body>
 </html>
