@@ -347,7 +347,8 @@
       range.oninput = () => { l.seconds = Number(range.value); row.querySelector('.dur span').textContent = l.seconds + ' s'; row.querySelector('.sec').textContent = l.seconds + ' secondi'; save(); syncSoon(); };
       row.querySelector('.dice1').onclick = () => {
         const cp = PIANETI.find(p => p.id === l.cat);
-        const same = PIANETI.filter(p => p.id !== l.cat && (!cp || p.axis === cp.axis));
+        let same = LIB_P.filter(p => p.id !== l.cat && (!cp || p.axis === cp.axis));
+        if (!same.length) same = LIB_P.filter(p => p.id !== l.cat);
         const p = same[Math.floor(Math.random() * same.length)];
         Object.assign(l, { name: p.name, seconds: p.seconds, cat: p.id });
         toast('Al posto di prima: «' + p.name + '».');
@@ -553,6 +554,8 @@
     ? (forSky ? `s("${name}:0 ~ ~ ~")` : `s("${Array.from({ length: Math.min(4, files) }, (_, k) => name + ':' + (files > 4 ? Math.round(k * (files - 1) / 3) : k)).join(' ')}")`)
     : (forSky ? `note("c4 ~ g4 ~ ~").s("${name}").gain(.5)` : `note("c4 e4 g4 c5").s("${name}").gain(.5)`);
 
+  const LIB_P = PIANETI.filter(p => VETRINA.pianeti.includes(p.id));
+  const LIB_S = SISTEMI.filter(s => VETRINA.sistemi.includes(s.id));
   const lib = { tab: 'pianeti', axes: new Set(), trads: new Set(), oll: false, q: '' };
   const TABS = [['pianeti', 'Pianeti'], ['sistemi', 'Sistemi'], ['suoni', 'Suoni'], ['nostri', 'I nostri sistemi']];
   function renderLibreria(tab) {
@@ -575,16 +578,16 @@
   const libMatch = x => (!lib.axes.size || lib.axes.has(x.axis)) && (!lib.trads.size || lib.trads.has(x.trad)) && (!lib.oll || x.oll)
     && (!lib.q || (x.name + ' ' + x.desc + ' ' + (TRADS[x.trad] || '') + ' ' + (x.code || '') + ' ' + (x.loops || []).map(l => l.name).join(' ')).toLowerCase().includes(lib.q));
   function paintLib() {
-    const counts = { pianeti: PIANETI.length, sistemi: SISTEMI.length, suoni: SUONI.length, nostri: saved.length };
+    const counts = { pianeti: LIB_P.length, sistemi: LIB_S.length, suoni: SUONI.length, nostri: saved.length };
     $('lib-tabs').innerHTML = TABS.map(([k, t]) => `<button data-t="${k}" class="${lib.tab === k ? 'on' : ''}">${t}<small>${counts[k]}</small></button>`).join('');
     $('lib-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { location.hash = '#libreria/' + b.dataset.t; });
-    const count = f => PIANETI.filter(f).length;
+    const count = f => LIB_P.filter(f).length;
     $('lib-filters').innerHTML = `
       <p class="label">Cosa fa sentire</p>
       ${Object.entries(AXES).map(([k, a]) => `<button class="chip ${lib.axes.has(k) ? 'on' : ''}" data-a="${k}" style="--c:${a.color}" title="${esc(a.desc)}"><i></i>${a.name}<span>${count(p => p.axis === k)}</span></button>`).join('')}
       <p class="hint">${lib.axes.size === 1 ? esc(AXES[[...lib.axes][0]].desc) : 'Passa sopra un filtro per sapere cosa vuol dire.'}</p>
       <p class="label">Da dove viene</p>
-      ${Object.entries(TRADS).map(([k, t]) => `<button class="chip ${lib.trads.has(k) ? 'on' : ''}" data-tr="${k}"><i></i>${t}<span>${count(p => p.trad === k)}</span></button>`).join('')}
+      ${Object.entries(TRADS).filter(([k]) => count(p => p.trad === k)).map(([k, t]) => `<button class="chip ${lib.trads.has(k) ? 'on' : ''}" data-tr="${k}"><i></i>${t}<span>${count(p => p.trad === k)}</span></button>`).join('')}
       <p class="label">&nbsp;</p>
       <button class="chip ${lib.oll ? 'on' : ''}" id="f-oll" style="--c:#F1C96B"><i></i>Solo da Open Live Lab<span>${count(p => p.oll)}</span></button>
       ${lib.axes.size || lib.trads.size || lib.oll ? '<button class="chip clear" id="f-clear">× togli i filtri</button>' : ''}`;
@@ -598,7 +601,7 @@
     MiniSky.detachAll(list);
     const AX = k => AXES[k] ? AXES[k].color : '#AEB8CC';
     if (lib.tab === 'pianeti') {
-      const ps = PIANETI.filter(libMatch);
+      const ps = LIB_P.filter(libMatch);
       list.innerHTML = ps.length ? `<div class="grid">${ps.map(p => `<article class="card panel" style="--c:${AX(p.axis)}">
         <div class="chead"><canvas class="one" data-id="${p.id}"></canvas><div>
           <span class="axis" style="--c:${AX(p.axis)}">${AXES[p.axis].name}</span><h3>${esc(p.name)}</h3><span class="sec">un giro ogni ${p.seconds} s</span></div></div>
@@ -613,7 +616,7 @@
       list.querySelectorAll('.cd').forEach(b => b.onclick = () => { const pre = b.closest('.card').querySelector('pre'); pre.hidden = !pre.hidden; });
     } else if (lib.tab === 'sistemi' || lib.tab === 'nostri') {
       const nostri = lib.tab === 'nostri';
-      const ss = (nostri ? saved : SISTEMI).filter(s => nostri ? (!lib.q || s.name.toLowerCase().includes(lib.q)) : libMatch(s));
+      const ss = (nostri ? saved : LIB_S).filter(s => nostri ? (!lib.q || s.name.toLowerCase().includes(lib.q)) : libMatch(s));
       list.innerHTML = (nostri ? `<div class="savebar panel"><div><b>Salvate il cielo di adesso</b><p>Resta su questo computer, anche dopo aver chiuso la pagina. «Il cielo di prima» si aggiorna da solo ogni volta che si carica un sistema.</p></div><button class="pill gold" id="save-here">＋ Salva il cielo di adesso</button></div>` : '')
         + (ss.length ? `<div class="grid sys">${ss.map(s => `<article class="card panel" style="--c:${AX(s.axis)}">
           <div class="chead"><canvas class="sys-sky" data-id="${esc(s.id)}"></canvas><div>
@@ -623,7 +626,7 @@
           <div class="meta">${s.trad ? `<span class="tag">${TRADS[s.trad]}</span>` : ''}${s.oll ? `<span class="oll" title="${esc(s.oll)}">da Open Live Lab</span>` : ''}</div>
           <div class="act"><button class="mini" data-prev="s:${esc(s.id)}" data-label="▶ Ascolta">▶ Ascolta</button>${nostri && !s.auto ? `<button class="mini del" data-del="${esc(s.id)}">× elimina</button>` : ''}<button class="mini add" data-load="${esc(s.id)}">⤓ Carica nel cielo</button></div></article>`).join('')}</div>`
         : `<p class="empty">${nostri ? 'Ancora nessun sistema salvato.' : 'Nessun sistema con questi filtri.'}</p>`);
-      const find = id => (nostri ? saved : SISTEMI).find(s => s.id === id);
+      const find = id => (nostri ? saved : LIB_S).find(s => s.id === id);
       list.querySelectorAll('canvas.sys-sky').forEach(c => { const s = find(c.dataset.id); miniSky(c, 's:' + s.id + (nostri ? ':' + s.date : ''), s.loops, {}); });
       list.querySelectorAll('[data-prev^="s:"]').forEach(b => b.onclick = () => { const s = find(b.dataset.prev.slice(2)); startPreview(b.dataset.prev, s.name, s.loops, true); });
       list.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => {
@@ -663,16 +666,16 @@
 
   /* ── i dadi ── */
   const dice = { from: 'tutto', n: 4, roll: null };
-  const FROM = [['tutto', 'Da tutto'], ...Object.entries(AXES).map(([k, a]) => [k, a.name]), ['giava', 'Gamelan'], ['india', 'India'], ['cielo', 'Il cielo vero']];
+  const FROM = [['tutto', 'Da tutto'], ...Object.entries(AXES).map(([k, a]) => [k, a.name])];
   function seg(id, opts, key) {
     $(id).innerHTML = opts.map(([v, t]) => `<button data-v="${v}" class="${String(dice[key]) === String(v) ? 'on' : ''}">${t}</button>`).join('');
     $(id).querySelectorAll('button').forEach(b => b.onclick = () => { dice[key] = /^\d+$/.test(b.dataset.v) ? Number(b.dataset.v) : b.dataset.v; seg(id, opts, key); roll(); });
   }
   function roll() {
     const scale = $('d-scale').checked, primes = $('d-prime').checked, drone = $('d-drone').checked;
-    let pool = PIANETI.filter(p => dice.from === 'tutto' || p.axis === dice.from || p.trad === dice.from);
+    let pool = LIB_P.filter(p => dice.from === 'tutto' || p.axis === dice.from || p.trad === dice.from);
     if (scale) pool = pool.filter(p => !/freq\(/.test(p.code));            // lo slendro e il monocordo hanno le loro scale
-    if (pool.length < dice.n) pool = PIANETI.filter(p => !scale || !/freq\(/.test(p.code));
+    if (pool.length < dice.n) pool = LIB_P.filter(p => !scale || !/freq\(/.test(p.code));
     const pr = [7, 11, 13, 17, 19, 23, 29, 31].sort(() => Math.random() - .5);
     let pick = [...pool].sort(() => Math.random() - .5).slice(0, dice.n);
     if (drone) pick = [P(Math.random() < .5 ? 'bordone' : 'gong', { seconds: 41 }), ...pick.filter(p => p.id !== 'bordone' && p.id !== 'gong').slice(0, dice.n - 1)];

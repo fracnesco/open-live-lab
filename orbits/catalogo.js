@@ -182,3 +182,10 @@ const SISTEMI = [
     desc: 'Il tutorial di Open Live Lab portato nel cielo: la pentatonica del sax, il bordone e un piatto lontano.',
     loops: [P('sax-penta'), P('bordone'), P('crash')], fx: { space: .9 } },
 ];
+
+/* La vetrina: ciò che la Libreria e i dadi mostrano oggi. Pochi esempi,
+   curati; il resto del catalogo resta qui per i percorsi e per dopo. */
+const VETRINA = {
+  pianeti: ['quinta', 'venere', 'bordone', 'sax-penta', 'tresillo', 'campana', 'gong', 'battimani', 'martino', 'tabla-catt'],
+  sistemi: ['partenza', 'ambient-sax'],
+};
