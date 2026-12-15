@@ -7,7 +7,11 @@
 
      OrbitsAudio.ready            Promise<boolean>: il motore è partito?
      OrbitsAudio.pattern(code)    valuta il codice IN SILENZIO → Pattern
-     OrbitsAudio.play(loops, riverbero)   suona (o aggiorna ciò che suona)
+     OrbitsAudio.play(loops, fx)  suona (o aggiorna ciò che suona)
+       loops: [{ pattern, seconds, start }]  start = il secondo in cui il
+              loop comincia il suo primo giro (così un'anteprima parte
+              dall'inizio anche se il cielo gira già da un pezzo)
+       fx:    { space, light, comet } da 0 a 1 — l'atmosfera di tutto il cielo
      OrbitsAudio.stop()           ferma e riporta il tempo a zero
      OrbitsAudio.now()            secondi dall'avvio, o null se è fermo
 
@@ -91,15 +95,30 @@ const OrbitsAudio = (() => {
     return pat;
   }
 
-  /** Suona i loop tutti insieme: `loops` è un elenco di { pattern, seconds }.
-      Se sta già suonando cambia ciò che suona senza fermare il tempo. */
-  async function play(loops, room) {
+  /** Suona i loop tutti insieme. Se sta già suonando cambia ciò che suona
+      senza fermare il tempo. L'atmosfera vale per tutto ciò che suona:
+        Spazio → quanto riverbero (la stanza ha sempre la stessa grandezza)
+        Luce   → un tetto al filtro passa-basso: non cancella i filtri dei
+                 singoli loop, li chiude solo di più quando serve
+        Cometa → un'eco che si ripete e si spegne piano */
+  async function play(loops, fx = {}) {
     if (!(await ready)) return false;
     // il browser dà voce alla pagina solo dopo un clic: lo aspettiamo, ma
     // non all'infinito
     try { await Promise.race([strudel.initAudioOnFirstClick(), new Promise(r => setTimeout(r, 1500))]); } catch (_) {}
-    let all = strudel.stack(...loops.map(l => l.pattern.slow(l.seconds)));
-    if (room > 0) all = all.room(room).roomsize(ROOM_SIZE);
+    if (!loops.length) { stop(); return true; }
+    let all = strudel.stack(...loops.map(l => {
+      const p = l.pattern.slow(l.seconds);
+      return l.start ? p.late(l.start) : p;
+    }));
+    const light = fx.light == null ? 1 : fx.light;
+    if (light < 0.98) {
+      const top = 180 * Math.pow(2, light * 6.7);          // da 180 Hz a ~19 kHz
+      all = all.withValue(v => (v && typeof v === 'object')
+        ? { ...v, cutoff: Math.min(v.cutoff == null ? 20000 : Number(v.cutoff) || 20000, top) } : v);
+    }
+    if (fx.space > 0) all = all.room(fx.space).roomsize(ROOM_SIZE);
+    if (fx.comet > 0.02) all = all.delay(Math.min(0.7, fx.comet * 0.65)).delaytime(0.62).delayfeedback(Math.min(0.75, fx.comet * 0.72));
     await repl.setPattern(all, true);
     return true;
   }
