@@ -22,65 +22,140 @@
 </header>
 <main class="manuale">
   <h1>Manuale</h1>
-  <p class="lead">Orbite è un primo esempio, ancora in costruzione. Questa
-  pagina descrive quello che c'è oggi e cresce insieme all'app.</p>
+  <p class="lead">Orbite è ancora in costruzione. Questa pagina descrive
+  quello che c'è oggi e cresce insieme all'app.</p>
 
   <h2>Che cos'è</h2>
   <p>Orbite costruisce un paesaggio sonoro con pochi loop, cioè brevi frasi
-  di suoni che si ripetono. Ogni loop ha una durata diversa, quindi a ogni
-  giro i suoni si incontrano in un modo nuovo: la musica non si ripete quasi
-  mai uguale, anche se gli ingredienti sono pochissimi.</p>
-  <p>Ogni loop è disegnato come un'orbita. I suoni sono segni fermi sul
-  cerchio; un pianeta lo percorre e fa suonare ciò che incontra.</p>
+  di suoni che si ripetono. Ogni loop è un <strong>pianeta</strong>: gira
+  intorno al sole e fa suonare le note che incontra sulla sua orbita. Ogni
+  pianeta ha una durata diversa, quindi a ogni giro i suoni si incontrano in
+  un modo nuovo: la musica non si ripete quasi mai uguale, anche se gli
+  ingredienti sono pochissimi.</p>
 
   <h2>Come aprirla</h2>
   <p>Aprite <a href="../">la pagina di Orbite</a> con un browser recente
-  (Chrome, Firefox, Safari o Edge) e premete <strong>Avvia</strong>. Servono
-  casse o cuffie. Per fermare premete <strong>Stop</strong>: alla prossima
-  partenza tutti i pianeti ricominciano dall'alto, insieme.</p>
+  (Chrome, Firefox, Safari o Edge) e premete <strong>▶ Ascolta</strong>, in
+  alto a destra (oppure la barra spaziatrice). Servono casse o cuffie. Per
+  fermare premete <strong>■ Stop</strong>: alla prossima partenza tutti i
+  pianeti ricominciano dall'alto, insieme.</p>
+  <p>In alto ci sono due pagine: <strong>Il cielo</strong> e la
+  <strong>Libreria</strong>. Passando da una all'altra la musica non si
+  ferma. Questo manuale si apre in un'altra
+  scheda, così la musica continua anche mentre lo leggete.</p>
 
-  <h2>Cosa c'è sullo schermo</h2>
+  <h2>Il cielo</h2>
   <ul>
-    <li><strong>A sinistra, i loop.</strong> Ogni scheda ha un nome, il
-    codice che descrive i suoni, e un cursore per la durata di un giro, in
-    secondi. Il bottone «acceso» spegne e riaccende il loop, la crocetta lo
-    toglie. In fondo si aggiunge una nuova orbita (fino a otto).</li>
-    <li><strong>Al centro, le orbite.</strong> Un cerchio è una nota, un
-    rombo è un suono registrato. La linea tratteggiata in alto è la partenza
-    comune. Nel mezzo si legge fra quanto tempo tutti i pianeti saranno di
-    nuovo insieme alla partenza.</li>
-    <li><strong>A destra, cosa suona</strong> in questo momento, e il
-    riverbero: più è alto, più i suoni restano nell'aria e si fondono.</li>
+    <li><strong>Al centro, le orbite.</strong> Un puntino è una nota, un
+    rombo è un suono registrato. La partenza comune è in alto. Toccate
+    un'orbita per aprire il suo pianeta nell'elenco.</li>
+    <li><strong>A sinistra, il vostro sistema.</strong> Ogni riga è un
+    pianeta: il pallino a destra lo spegne e lo riaccende, l'anello mostra a
+    che punto è del suo giro. Toccando il nome si apre: si può cambiare il
+    nome, il codice e la durata di un giro, in secondi.
+    <strong>Salva</strong> mette il cielo di adesso nella Libreria.</li>
+    <li><strong>Sotto l'elenco</strong> si aggiunge un pianeta (fino a
+    otto): dalla Libreria, con i dadi, oppure vuoto, da scrivere.</li>
+    <li><strong>A destra</strong>: fra quanto tempo tutti i pianeti saranno
+    di nuovo insieme alla partenza, le note che suonano adesso, e
+    l'<strong>atmosfera</strong>.</li>
   </ul>
 
-  <h2>Cambiare un loop</h2>
+  <h3>L'atmosfera: tre manopole</h3>
+  <p>Si girano trascinando in su o in giù (o con la rotella, o con le
+  frecce della tastiera). Valgono per tutti i pianeti insieme.</p>
+  <ul>
+    <li><strong>Spazio</strong>: quanto i suoni restano nell'aria, come in
+    una sala grande.</li>
+    <li><strong>Luce</strong>: in basso il suono è scuro e ovattato, in alto
+    chiaro e brillante.</li>
+    <li><strong>Cometa</strong>: ogni nota lascia dietro di sé una scia di
+    echi.</li>
+  </ul>
+
+  <h3>I comandi in alto</h3>
+  <ul>
+    <li><strong>Aspetto</strong> cambia il disegno del cielo: Planetario
+    (cielo notturno, il migliore per proiettare al buio), Astrario (carta e
+    ottone, come uno strumento antico), Taccuino (pagina chiara con macchie
+    d'acquerello). I suoni non cambiano.</li>
+    <li><strong>Keplero</strong> fa dipendere la grandezza di ogni orbita
+    dalla sua durata, come per i pianeti veri: i pianeti lenti vanno
+    lontano dal sole.</li>
+    <li><strong>Proiezione</strong> lascia solo il cielo, a tutto schermo.
+    Si esce con Esc o premendo di nuovo Proiezione.</li>
+  </ul>
+
+  <h3>Gli strumenti di un pianeta</h3>
+  <ul>
+    <li><strong>⚄ un altro così</strong> mette al suo posto un pianeta a
+    caso della stessa famiglia.</li>
+    <li><strong>⇄ mescola</strong> scambia le note vicine a due a due, come
+    fanno i campanari inglesi con le campane. Premuto più volte, le note
+    girano tutte le posizioni.</li>
+    <li><strong>× togli</strong> lo toglie dal cielo.</li>
+  </ul>
+
+  <h2>Cambiare il codice di un pianeta</h2>
   <p>Nel codice, fra le virgolette, ci sono i suoni di un giro, uno dopo
   l'altro. Il segno <code>~</code> è una pausa. Per esempio
   <code>note("f4 ~ ~ ab4")</code> suona un fa, due pause e un la bemolle.
   Dopo aver scritto premete <strong>aggiorna</strong> (o Ctrl+Invio): il
-  cambiamento si sente subito, senza fermare gli altri loop.</p>
-  <p>Se il codice ha un errore la scheda lo dice in rosso, e il loop
+  cambiamento si sente subito, senza fermare gli altri pianeti. Esc
+  annulla quello che avete scritto.</p>
+  <p>Se il codice ha un errore la riga lo dice in rosso, e il pianeta
   continua a suonare com'era prima.</p>
+
+  <h2>Libreria</h2>
+  <ul>
+    <li><strong>Pianeti</strong>: pianeti pronti, uno per scheda. I filtri a
+    sinistra li dividono per ciò che fanno sentire (armonia, ritmo,
+    sfasamento, timbro) e per la tradizione da cui vengono. La ricerca trova
+    anche parole del codice, per esempio «tabla».</li>
+    <li><strong>Sistemi</strong>: cieli interi, pronti da caricare.</li>
+    <li><strong>Suoni</strong>: i suoni registrati e gli strumenti che si
+    possono usare nel codice.</li>
+    <li><strong>I nostri sistemi</strong>: i cieli salvati su questo
+    computer.</li>
+  </ul>
+  <p>Su ogni scheda, <strong>▶ Ascolta</strong> fa sentire l'esempio senza
+  toccare il cielo (si ferma con ■, anche dalla barra in alto);
+  <strong>＋ Nel cielo</strong> aggiunge un pianeta; <strong>⤓ Carica nel
+  cielo</strong> sostituisce tutto il cielo con un sistema.</p>
+
+  <h3>I dadi</h3>
+  <p><strong>⚄ Tira i dadi</strong> sceglie un sistema a caso. Si può
+  decidere da dove pescare e quanti pianeti volere. Tre regole tengono il
+  risultato piacevole: tutte le note nella stessa scala, durate che non si
+  ritrovano presto, un pianeta lento sotto a tutti. Prima di portarlo nel
+  cielo si può ascoltare e tirare di nuovo.</p>
 
   <h2>Da provare</h2>
   <ul>
-    <li>Spegnete tutti i loop tranne uno, ascoltatelo da solo, poi
+    <li>Spegnete tutti i pianeti tranne uno, ascoltatelo da solo, poi
     riaccendeteli uno alla volta.</li>
-    <li>Date a due loop la stessa durata, poi cambiatene una di un solo
-    secondo: guardate nel centro quanto si allunga il tempo prima che si
+    <li>Date a due pianeti la stessa durata, poi cambiatene una di un solo
+    secondo: guardate a destra quanto si allunga il tempo prima che si
     ritrovino.</li>
-    <li>Portate il riverbero a zero e poi al massimo.</li>
+    <li>Accendete Keplero e guardate dove finiscono i pianeti lenti.</li>
+    <li>Portate Luce in basso e Cometa in alto: il paesaggio diventa
+    lontano e notturno.</li>
   </ul>
 
   <h2>Se qualcosa non va</h2>
   <ul>
     <li><strong>Non si sente niente.</strong> Controllate il volume del
-    computer e premete di nuovo Avvia. Il browser fa suonare una pagina solo
-    dopo un clic.</li>
-    <li><strong>Voglio tornare all'inizio.</strong> «Ricomincia
-    dall'esempio», sotto le schede, riporta i quattro loop di partenza.</li>
+    computer e premete di nuovo ▶ Ascolta. Il browser fa suonare una pagina
+    solo dopo un clic.</li>
+    <li><strong>Ho caricato un sistema e ho perso il cielo di prima.</strong>
+    Non è perso: in Libreria, fra «I nostri sistemi», c'è sempre «Il cielo di
+    prima», che si aggiorna da solo ogni volta che si carica un sistema.</li>
+    <li><strong>Voglio tornare all'inizio.</strong> In Libreria, fra i
+    Sistemi, «Il cielo di partenza» riporta i quattro pianeti di
+    esempio.</li>
     <li><strong>Le modifiche sono rimaste.</strong> È voluto: la pagina
-    ricorda i vostri loop su quel computer, anche dopo averla chiusa.</li>
+    ricorda i vostri pianeti, l'aspetto e i sistemi salvati su quel
+    computer, anche dopo averla chiusa.</li>
   </ul>
 </main>
 </body>
