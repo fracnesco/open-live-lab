@@ -22,8 +22,66 @@
 </header>
 <main class="manuale">
   <h1>Manuale</h1>
-  <p class="lead">Orbite è in preparazione: questa pagina raccoglierà, passo
-  dopo passo, tutto quello che serve per usarla in un workshop.</p>
+  <p class="lead">Orbite è un primo esempio, ancora in costruzione. Questa
+  pagina descrive quello che c'è oggi e cresce insieme all'app.</p>
+
+  <h2>Che cos'è</h2>
+  <p>Orbite costruisce un paesaggio sonoro con pochi loop, cioè brevi frasi
+  di suoni che si ripetono. Ogni loop ha una durata diversa, quindi a ogni
+  giro i suoni si incontrano in un modo nuovo: la musica non si ripete quasi
+  mai uguale, anche se gli ingredienti sono pochissimi.</p>
+  <p>Ogni loop è disegnato come un'orbita. I suoni sono segni fermi sul
+  cerchio; un pianeta lo percorre e fa suonare ciò che incontra.</p>
+
+  <h2>Come aprirla</h2>
+  <p>Aprite <a href="../">la pagina di Orbite</a> con un browser recente
+  (Chrome, Firefox, Safari o Edge) e premete <strong>Avvia</strong>. Servono
+  casse o cuffie. Per fermare premete <strong>Stop</strong>: alla prossima
+  partenza tutti i pianeti ricominciano dall'alto, insieme.</p>
+
+  <h2>Cosa c'è sullo schermo</h2>
+  <ul>
+    <li><strong>A sinistra, i loop.</strong> Ogni scheda ha un nome, il
+    codice che descrive i suoni, e un cursore per la durata di un giro, in
+    secondi. Il bottone «acceso» spegne e riaccende il loop, la crocetta lo
+    toglie. In fondo si aggiunge una nuova orbita (fino a otto).</li>
+    <li><strong>Al centro, le orbite.</strong> Un cerchio è una nota, un
+    rombo è un suono registrato. La linea tratteggiata in alto è la partenza
+    comune. Nel mezzo si legge fra quanto tempo tutti i pianeti saranno di
+    nuovo insieme alla partenza.</li>
+    <li><strong>A destra, cosa suona</strong> in questo momento, e il
+    riverbero: più è alto, più i suoni restano nell'aria e si fondono.</li>
+  </ul>
+
+  <h2>Cambiare un loop</h2>
+  <p>Nel codice, fra le virgolette, ci sono i suoni di un giro, uno dopo
+  l'altro. Il segno <code>~</code> è una pausa. Per esempio
+  <code>note("f4 ~ ~ ab4")</code> suona un fa, due pause e un la bemolle.
+  Dopo aver scritto premete <strong>aggiorna</strong> (o Ctrl+Invio): il
+  cambiamento si sente subito, senza fermare gli altri loop.</p>
+  <p>Se il codice ha un errore la scheda lo dice in rosso, e il loop
+  continua a suonare com'era prima.</p>
+
+  <h2>Da provare</h2>
+  <ul>
+    <li>Spegnete tutti i loop tranne uno, ascoltatelo da solo, poi
+    riaccendeteli uno alla volta.</li>
+    <li>Date a due loop la stessa durata, poi cambiatene una di un solo
+    secondo: guardate nel centro quanto si allunga il tempo prima che si
+    ritrovino.</li>
+    <li>Portate il riverbero a zero e poi al massimo.</li>
+  </ul>
+
+  <h2>Se qualcosa non va</h2>
+  <ul>
+    <li><strong>Non si sente niente.</strong> Controllate il volume del
+    computer e premete di nuovo Avvia. Il browser fa suonare una pagina solo
+    dopo un clic.</li>
+    <li><strong>Voglio tornare all'inizio.</strong> «Ricomincia
+    dall'esempio», sotto le schede, riporta i quattro loop di partenza.</li>
+    <li><strong>Le modifiche sono rimaste.</strong> È voluto: la pagina
+    ricorda i vostri loop su quel computer, anche dopo averla chiusa.</li>
+  </ul>
 </main>
 </body>
 </html>
